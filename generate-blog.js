@@ -83,7 +83,8 @@ function cardHTML(post) {
   const thumb = post.img
     ? `<div class="thumb"><img src="${post.img}" alt="" loading="lazy"></div>`
     : '';
-  return `      <a class="bpost" href="${post.link}" target="_blank" rel="noopener">
+  const topicSlug = tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `      <a class="bpost" href="${post.link}" target="_blank" rel="noopener" data-topic="${topicSlug}">
         ${thumb}
         <div class="body">
           <span class="meta">${tag}${dateLabel ? ' &middot; ' + dateLabel : ''}</span>
